@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#040814" />
+    <title>Noche de luces · Estampa navideña en Three.js</title>
+    <meta
+      name="description"
+      content="Una estampa navideña interactiva en Three.js: un abeto decorado con luces doradas, regalos, nieve cayendo y un tren de juguete que rodea el árbol bajo la luna."
+    />
+    <meta property="og:title" content="Noche de luces · Estampa navideña en Three.js" />
+    <meta
+      property="og:description"
+      content="Un abeto iluminado, regalos, nieve y un tren de juguete dando vueltas alrededor del árbol en una noche estrellada."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      html {
+        background: #040814;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" class="app is-loading">
+      <canvas
+        id="scene"
+        class="scene"
+        tabindex="0"
+        aria-label="Escena tridimensional nocturna: un abeto de Navidad iluminado con regalos a su alrededor, nieve cayendo y un tren de juguete que da vueltas al árbol."
+      ></canvas>
+
+      <div class="atmosphere" aria-hidden="true"></div>
+
+      <div class="frame" aria-hidden="true">
+        <i class="frame__corner frame__corner--tl"></i>
+        <i class="frame__corner frame__corner--tr"></i>
+        <i class="frame__corner frame__corner--bl"></i>
+        <i class="frame__corner frame__corner--br"></i>
+        <span class="frame__edition">Nochebuena · MMXXVI</span>
+      </div>
+
+      <header class="hero">
+        <p class="hero__eyebrow" style="--d: 80ms">
+          <svg class="hero__sparkle" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 1.5c.6 6.2 4.3 9.9 10.5 10.5-6.2.6-9.9 4.3-10.5 10.5C11.4 16.3 7.7 12.6 1.5 12 7.7 11.4 11.4 7.7 12 1.5Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span>Estampa navideña</span>
+          <span class="hero__dot" aria-hidden="true"></span>
+          <span>Nº 24</span>
+        </p>
+        <h1 class="hero__title" style="--d: 180ms">
+          <span class="hero__line">Noche de</span>
+          <span class="hero__line hero__line--gold">
+            <em>luces</em>
+            <svg class="hero__twinkle" viewBox="0 0 40 40" aria-hidden="true">
+              <path
+                d="M20 2c1 9.5 7.5 16 18 18-10.5 2-17 8.5-18 18-1-9.5-7.5-16-18-18C12.5 18 19 11.5 20 2Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+        </h1>
+        <p class="hero__lede" style="--d: 340ms">
+          El abeto arde en oro, la nieve cae sin prisa y un pequeño tren completa su ronda alrededor del claro.
+        </p>
+      </header>
+
+      <aside class="weather" style="--d: 520ms" aria-label="Menos tres grados, nieve mansa">
+        <svg class="weather__flake" viewBox="0 0 24 24" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+            <path d="M12 2.5v19M3.8 7.25l16.4 9.5M20.2 7.25 3.8 16.75" />
+            <path d="m9.4 3.9 2.6 2.2 2.6-2.2M9.4 20.1l2.6-2.2 2.6 2.2M4.2 11.1l3.1-.9-.6-3.2M19.8 12.9l-3.1.9.6 3.2M19.8 11.1l-3.1-.9.6-3.2M4.2 12.9l3.1.9-.6 3.2" />
+          </g>
+        </svg>
+        <div class="weather__copy">
+          <strong>−3°</strong>
+          <span>Nieve mansa</span>
+        </div>
+      </aside>
+
+      <p class="hint" id="hint" aria-hidden="true">
+        <span class="hint__desktop">Arrastra para mirar <i></i> Rueda para acercarte</span>
+        <span class="hint__mobile">Arrastra para mirar alrededor</span>
+      </p>
+
+      <nav class="dock" aria-label="Controles de la escena">
+        <button
+          class="dock__btn"
+          id="btn-pause"
+          type="button"
+          aria-pressed="false"
+          aria-keyshortcuts="Space"
+          title="Pausar la escena (Espacio)"
+        >
+          <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8.5 5.5v13M15.5 5.5v13" />
+          </svg>
+          <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8.5 5.5 18 12l-9.5 6.5Z" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="dock__label" id="pause-label">Pausar</span>
+        </button>
+
+        <span class="dock__rule" aria-hidden="true"></span>
+
+        <button
+          class="dock__btn"
+          id="btn-music"
+          type="button"
+          aria-pressed="false"
+          aria-keyshortcuts="M"
+          title="Música: Noche de Paz (M)"
+        >
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="dock__label">Música</span>
+        </button>
+
+        <span class="dock__rule" aria-hidden="true"></span>
+
+        <button
+          class="dock__btn dock__btn--view"
+          id="btn-view"
+          type="button"
+          aria-keyshortcuts="V"
+          title="Cambiar vista (V)"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2.8 12s3.3-6.1 9.2-6.1S21.2 12 21.2 12s-3.3 6.1-9.2 6.1S2.8 12 2.8 12Z" />
+            <circle cx="12" cy="12" r="2.6" />
+          </svg>
+          <span class="dock__label">Vista</span>
+          <span class="dock__value" id="view-name">El claro</span>
+          <svg class="icon icon--chev" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+        </button>
+      </nav>
+
+      <p class="credit" aria-hidden="true">Three.js · WebGL · Hecho sin prisa</p>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <p class="sr-only" id="live" aria-live="polite"></p>
+
+      <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="loader__inner">
+          <div class="loader__emblem" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(244,199,120,.35)" stroke-width="1" stroke-dasharray="2 7" />
+              <circle cx="60" cy="60" r="38" fill="none" stroke="rgba(244,199,120,.22)" stroke-width="1" />
+              <path
+                d="M60 22c1.8 17.5 12.2 28 30 30-17.8 2-28.2 12.5-30 30-1.8-17.5-12.2-28-30-30 17.8-2 28.2-12.5 30-30Z"
+                fill="#f4c778"
+              />
+              <circle cx="104" cy="60" r="3" fill="#ffe6b8" />
+            </svg>
+          </div>
+          <p class="loader__kicker">Estampa navideña · Nº 24</p>
+          <p class="loader__title">Noche de <em>luces</em></p>
+          <div class="loader__bar" aria-hidden="true"><span id="loader-bar"></span></div>
+          <p class="loader__status" id="loader-status">Abriendo la noche…</p>
+          <p class="loader__error" id="loader-error" hidden></p>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="noscript">
+          Esta estampa navideña necesita JavaScript para encender sus luces. Actívalo y recarga la página.
+        </div>
+      </noscript>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

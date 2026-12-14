@@ -1,0 +1,20 @@
+{
+  "name": "noche-de-luces",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Estampa navideña interactiva en Three.js: un abeto decorado, regalos, nieve cayendo y un tren que da vueltas al árbol.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/jost": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.3"
+  }
+}
